@@ -1,0 +1,4 @@
+sudo pip3 install websockify 2>&1 | head -4
+sudo apt-get install -y websockify 2>&1 | grep -E "^(Setting up|Unpacking) .*websockify|already"
+dpkg -l websockify | grep ^ii
+which websockify

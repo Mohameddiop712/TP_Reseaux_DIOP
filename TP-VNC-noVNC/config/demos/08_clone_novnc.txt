@@ -1,0 +1,5 @@
+cd /opt
+sudo git clone https://github.com/novnc/noVNC.git
+cd /opt/noVNC
+ls
+ls -ld /opt/noVNC /opt/noVNC/utils/novnc_proxy

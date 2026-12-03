@@ -1,0 +1,21 @@
+[Unit]
+Description=Serveur TigerVNC (session XFCE) sur le display %i
+After=network.target systemd-user-sessions.service
+
+[Service]
+Type=simple
+User=diop
+WorkingDirectory=/home/diop
+# Correctifs WSL executes en root (prefixe +) :
+#  - WSLg monte /tmp/.X11-unix en lecture seule -> Xtigervnc ne peut pas creer son socket
+#  - un arret brutal (wsl --shutdown) laisse /tmp/.X1-lock -> "server already running"
+ExecStartPre=+/bin/sh -c 'for n in $(seq 1 20); do mountpoint -q /tmp/.X11-unix && break; sleep 0.5; done; mount -o remount,rw /tmp/.X11-unix || true'
+ExecStartPre=+/bin/sh -c 'd=$(echo %i | tr -d :); rm -f /tmp/.X$d-lock /tmp/.X11-unix/X$d'
+# -localhost no : ecoute sur toutes les interfaces (acces par IP) ; -fg : reste au premier plan pour systemd
+ExecStart=/usr/bin/vncserver %i -localhost no -geometry 1280x752 -fg
+ExecStop=/usr/bin/vncserver -kill %i
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

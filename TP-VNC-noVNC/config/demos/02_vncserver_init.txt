@@ -1,0 +1,6 @@
+mount | grep X11-unix
+sudo mount -o remount,rw /tmp/.X11-unix
+mount | grep X11-unix
+vncserver :1 2>&1 | grep -vE "keysym|^> |xkbcomp|mieq|^$"
+vncserver -list
+ss -tlnp | grep 590

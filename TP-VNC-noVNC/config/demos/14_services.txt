@@ -1,0 +1,3 @@
+cat /etc/systemd/system/vncserver@.service | grep -v "^$"
+cat /etc/systemd/system/novnc.service | grep -v "^$"
+systemctl is-enabled vncserver@:1 novnc

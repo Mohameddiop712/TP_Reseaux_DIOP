@@ -1,0 +1,4 @@
+grep -E "^\+ sudo" ~/tp/install.log | sed 's/^+ //; s/-E //'
+tail -1 ~/tp/install.log
+dpkg -l tigervnc-standalone-server xfce4 xfce4-goodies dbus-x11 | grep ^ii | cut -c1-80
+which vncserver vncpasswd startxfce4

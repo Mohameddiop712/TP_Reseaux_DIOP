@@ -1,0 +1,8 @@
+vncserver :1 2>&1 | grep -E "^New|desktop|Log file|port"
+ss -tlnp | grep 5901
+vncserver -kill :1
+vncserver :1 -localhost no 2>&1 | grep -E "^New|desktop|Log file|port"
+vncserver -list
+ss -tlnp | grep 5901
+pgrep -a xfce4-session
+hostname -I

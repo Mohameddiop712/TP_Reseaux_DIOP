@@ -1,0 +1,15 @@
+[Unit]
+Description=noVNC (websockify) : acces web au serveur VNC :1 sur le port 6080
+After=network.target vncserver@:1.service
+Wants=vncserver@:1.service
+
+[Service]
+Type=simple
+User=diop
+WorkingDirectory=/opt/noVNC
+ExecStart=/opt/noVNC/utils/novnc_proxy --vnc localhost:5901 --listen 6080
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+vncserver -kill :1
+touch ~/.Xresources
+cp ~/tp/xstartup ~/.vnc/xstartup
+cat ~/.vnc/xstartup
+chmod +x ~/.vnc/xstartup
+ls -l ~/.vnc/
